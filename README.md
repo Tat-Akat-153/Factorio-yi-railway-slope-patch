@@ -30,3 +30,7 @@ python make_sloped.py <data-raw-dump.json>
 ## 已知限制
 
 变形是近似的——源 mod 只有 2D 贴图表，真实的 3D 旋转做不出来。
+
+## 许可
+
+MIT，见 [LICENSE](LICENSE)。
