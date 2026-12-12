@@ -2,9 +2,10 @@
   "name": "yi-slope-patch",
   "version": "0.1.0",
   "title": "Yi Railway Slope Patch",
-  "author": "cn_railway",
+  "author": "Tat-Akat-153",
+  "homepage": "https://github.com/Tat-Akat-153/Factorio-yi-railway-slope-patch",
   "factorio_version": "2.1",
-  "description": "Lets yi_railway and the yi series rolling stock tilt on elevated rail ramps (Space Age). Adds sloped sprite sheets generated from each vehicle's existing flat sprites.",
+  "description": "让 yi_railway 和 yi 系列车辆在高架铁路坡道上跟着倾斜（需要 Space Age）。用各车已有的平面贴图生成坡道贴图表。",
   "dependencies": [
     "base >= 2.0.0",
     "? space-age",
