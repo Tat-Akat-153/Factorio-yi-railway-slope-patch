@@ -27,7 +27,7 @@ local function layer(l, back_equals_front)
     lines_per_file = l.rows,
     width = l.w,
     height = l.h,
-    scale = 0.5,
+    scale = l.scale or 0.5,
     shift = l.shift,
     back_equals_front = back_equals_front,
     dice = 4,

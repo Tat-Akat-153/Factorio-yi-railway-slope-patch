@@ -202,8 +202,14 @@ def build(proto_name, layers, back_equals_front, out_prefix):
         name = "%s_%d" % (out_prefix, li)
         for f, sheet in enumerate(sheets):
             suffix = "" if files == 1 else "_%d" % (f + 1)
-            sheet.save(os.path.join(GFX, name + suffix + ".png"))
-        info.append({"file": name, "w": fw, "h": fh, "rows": rpf, "files": files,
+            # half resolution and a 256 colour palette: the mod is 1.8 GB of
+            # sheets otherwise, far past the upload limit.  At default zoom the
+            # game shows the 2x sheets downsampled anyway, so this only costs
+            # sharpness when zoomed in.
+            sheet = sheet.resize((sheet.width // 2, sheet.height // 2), Image.LANCZOS)
+            sheet.quantize(colors=256, method=Image.FASTOCTREE).save(
+                os.path.join(GFX, name + suffix + ".png"), optimize=True)
+        info.append({"file": name, "w": fw // 2, "h": fh // 2, "rows": rpf, "files": files,
                      "shift": (-ox_n / 64.0, -oy_n / 64.0),
                      "shadow": bool(layer.get("draw_as_shadow"))})
     return info
@@ -235,7 +241,7 @@ def main(dump_path):
                     % (name, v["type"], "true" if v["bef"] else "false"))
             for l in v["layers"]:
                 f.write('    {file = "%s", w = %d, h = %d, rows = %d, files = %d, '
-                        'shift = {%.6f, %.6f}, shadow = %s},\n'
+                        'scale = 1, shift = {%.6f, %.6f}, shadow = %s},\n'
                         % (l["file"], l["w"], l["h"], l["rows"], l["files"],
                            l["shift"][0], l["shift"][1],
                            "true" if l["shadow"] else "false"))
