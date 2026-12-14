@@ -33,4 +33,4 @@ python make_sloped.py <data-raw-dump.json>
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)。
+CC BY-NC-SA 4.0，见 [LICENSE](LICENSE)。
